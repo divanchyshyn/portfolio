@@ -25,6 +25,14 @@ describe('profile', () => {
     expect(profile.github).toMatch(/^https:\/\/github\.com\/[\w-]+$/);
   });
 
+  it('positions the profile independently of a single language', () => {
+    expect(profile.role).toBe('Senior Software Engineer / Tech Lead');
+    expect(profile.role).not.toContain('.NET');
+    expect(profile.description).not.toContain('.NET');
+    expect(profile.heroLede).not.toContain('.NET');
+    expect(profile.summary).not.toContain('.NET');
+  });
+
   it('starts the career where the employment history starts', () => {
     const oldest = experience.reduce((first, job) => (job.start < first.start ? job : first));
     expect(profile.careerStart).toBe(oldest.start);
@@ -129,6 +137,14 @@ describe('skills', () => {
 });
 
 describe('projects', () => {
+  it('lists Skill Trail first with its live site and source', () => {
+    expect(projects[0]).toMatchObject({
+      name: 'Skill Trail',
+      url: 'https://skilltrail.divanchyshyn.com/',
+      sourceUrl: 'https://github.com/divanchyshyn/skill-trail',
+    });
+  });
+
   it('has valid unique links', () => {
     const names = projects.map((project) => project.name);
     expect(new Set(names).size).toBe(names.length);

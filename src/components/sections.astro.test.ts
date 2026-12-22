@@ -22,12 +22,15 @@ describe('Skills section', () => {
 });
 
 describe('Projects section', () => {
-  it('renders every project with its links', async () => {
+  it('renders every project in data order with its links', async () => {
     const container = await AstroContainer.create();
     const html = await container.renderToString(Projects);
 
+    let previousPosition = -1;
     for (const project of projects) {
-      expect(html).toContain(project.name);
+      const position = html.indexOf(project.name);
+      expect(position, `${project.name} is rendered in the project order`).toBeGreaterThan(previousPosition);
+      previousPosition = position;
       expect(html).toContain(`href="${project.url}"`);
       if (project.sourceUrl) {
         expect(html).toContain(`href="${project.sourceUrl}"`);

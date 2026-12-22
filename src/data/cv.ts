@@ -5,6 +5,8 @@
 export interface Profile {
   name: string;
   role: string;
+  /** Short positioning statement rendered under the role in the hero. */
+  heroLede: string;
   location: string;
   linkedin: string;
   github: string;
@@ -55,15 +57,17 @@ export interface Project {
 
 export const profile: Profile = {
   name: 'Dmytro Ivanchyshyn',
-  role: 'Senior .NET Software Engineer / Tech Lead',
+  role: 'Senior Software Engineer / Tech Lead',
+  heroLede:
+    '13 years of building cloud-native backend platforms — event-driven microservices across Azure and AWS, with Kubernetes and agentic AI woven into how the work gets done.',
   location: 'Oslo, Norway',
   linkedin: 'https://www.linkedin.com/in/dmytro-ivanchyshyn-830444b1/',
   github: 'https://github.com/divanchyshyn',
   careerStart: '2013-11',
   description:
-    'Dmytro Ivanchyshyn, Senior .NET Software Engineer / Tech Lead in Oslo, Norway. 13 years across .NET, Azure, Kubernetes and event-driven architecture, now building cloud platforms for smart-home security.',
+    'Dmytro Ivanchyshyn, Senior Software Engineer / Tech Lead in Oslo, Norway. 13 years building cloud-native backend platforms and event-driven microservices across Azure and AWS, with Kubernetes and agentic AI.',
   summary:
-    'I am a .NET engineer with 13 years behind cloud-native platforms, from event-driven microservices in finance and energy trading to smart-home security at European scale. I care about clear service boundaries, event-driven architecture and teams that ship with confidence: strong testing strategies, real observability and honest code reviews. Currently at Sector Alarm in Oslo, building cloud services on a fully Azure stack with Kubernetes, and weaving agentic AI into the everyday engineering loop with Claude Code and LLM-assisted workflows. Before that I led the Flex Optimization Team at Eneco in Rotterdam, delivering the optimisation services behind a Virtual Power Plant.',
+    'I am a senior software engineer and tech lead with 13 years building cloud-native platforms on Azure and AWS, from event-driven microservices in finance and energy trading to smart-home security at European scale. I care about clear service boundaries, event-driven architecture and teams that ship with confidence: strong testing strategies, real observability and honest code reviews. Currently at Sector Alarm in Oslo, building cloud services on a fully Azure stack with Kubernetes, and weaving agentic AI into the everyday engineering loop with Claude Code and LLM-assisted workflows. Before that I led the Flex Optimization Team at Eneco in Rotterdam, delivering the optimisation services behind a Virtual Power Plant.',
 };
 
 export const experience: Experience[] = [
@@ -250,6 +254,14 @@ export const education: Education[] = [
 ];
 
 export const projects: Project[] = [
+  {
+    name: 'Skill Trail',
+    description:
+      'A private, family-only app for recording and visualising a child\u2019s reading progress and seeing it build over time. Built with a Rust API, React frontend and PostgreSQL, and deployed to Google Cloud Run.',
+    url: 'https://skilltrail.divanchyshyn.com/',
+    sourceUrl: 'https://github.com/divanchyshyn/skill-trail',
+    tech: ['Rust', 'Axum', 'React 19', 'PostgreSQL', 'Google Cloud Run'],
+  },
   {
     name: 'Learn and play',
     description:
