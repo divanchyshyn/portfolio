@@ -1,29 +1,55 @@
 ---
-import { profile, spokenLanguages, yearsOfExperience } from '../data/cv';
-
-const languagesLine = spokenLanguages.map((language) => `${language.name} (${language.level})`).join(', ');
+import { education, profile, spokenLanguages } from '../data/cv';
+import Section from './Section.astro';
 ---
 
-<section class="section" id="about">
-  <div class="container">
-    <h2 class="section-title">About</h2>
-    <p class="section-intro">
-      {profile.role} in {profile.location} · {yearsOfExperience()} years of experience
-    </p>
-    <div class="about-body">
-      <p>{profile.summary}</p>
-      <p>
-        Beyond work, I speak {languagesLine}, and you will find me in the Norwegian
-        mountains when the weather allows it.
-      </p>
-    </div>
+<Section id="about" title="About">
+  <div class="text">
+    {profile.about.map((paragraph) => (
+      <p>{paragraph}</p>
+    ))}
   </div>
-</section>
+  <dl>
+    <div>
+      <dt>Languages</dt>
+      {spokenLanguages.map((language) => (
+        <dd>
+          {language.name}, {language.level}
+        </dd>
+      ))}
+    </div>
+    <div>
+      <dt>Education</dt>
+      {education.map((entry) => (
+        <dd>
+          {entry.degree}
+          <br />
+          {entry.school}, {entry.period}
+        </dd>
+      ))}
+    </div>
+  </dl>
+</Section>
 
 <style>
-  .about-body {
+  .text {
     display: grid;
     gap: 1rem;
-    max-width: 75ch;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1.5rem 2rem;
+    margin-top: 2rem;
+  }
+
+  dt {
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+  }
+
+  dd {
+    color: var(--text-muted);
   }
 </style>

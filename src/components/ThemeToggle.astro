@@ -1,0 +1,65 @@
+---
+// Hidden until the script below runs: without JavaScript it could do nothing,
+// and the page already follows the operating system.
+---
+
+<button type="button" class="theme-toggle" data-theme-toggle hidden>
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+    <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.75"></circle>
+    <path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor"></path>
+  </svg>
+</button>
+
+<script>
+  type Theme = 'light' | 'dark';
+
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]')!;
+  const system = matchMedia('(prefers-color-scheme: dark)');
+
+  const systemTheme = (): Theme => (system.matches ? 'dark' : 'light');
+  const otherTheme = (): Theme =>
+    (root.dataset.theme ?? systemTheme()) === 'dark' ? 'light' : 'dark';
+  const describe = () => button.setAttribute('aria-label', `Switch to ${otherTheme()} theme`);
+
+  button.addEventListener('click', () => {
+    const next = otherTheme();
+    // Choosing what the system already shows means following the system again.
+    const followSystem = next === systemTheme();
+    if (followSystem) delete root.dataset.theme;
+    else root.dataset.theme = next;
+    try {
+      if (followSystem) localStorage.removeItem('theme');
+      else localStorage.setItem('theme', next);
+    } catch {
+      // Storage can be blocked. The choice then lasts until the next page.
+    }
+    describe();
+  });
+
+  system.addEventListener('change', describe);
+  describe();
+  button.hidden = false;
+</script>
+
+<style>
+  .theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .theme-toggle[hidden] {
+    display: none;
+  }
+
+  .theme-toggle:hover {
+    color: var(--accent);
+  }
+</style>

@@ -1,18 +1,37 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
 import Experience from '../components/Experience.astro';
-import Skills from '../components/Skills.astro';
+import Intro from '../components/Intro.astro';
 import Projects from '../components/Projects.astro';
-import Education from '../components/Education.astro';
+import Skills from '../components/Skills.astro';
+import { profile, skills, spokenLanguages } from '../data/cv';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    name: profile.name,
+    jobTitle: profile.headline,
+    description: profile.description,
+    url: Astro.site,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: profile.city,
+      addressCountry: profile.countryCode,
+    },
+    knowsAbout: skills.flatMap((group) => group.items),
+    knowsLanguage: spokenLanguages.map((language) => language.name),
+    sameAs: [profile.linkedin, profile.github],
+  },
+};
 ---
 
-<BaseLayout>
-  <Hero />
-  <About />
+<BaseLayout title={`${profile.name}, ${profile.headline}`} structuredData={structuredData}>
+  <Intro />
   <Experience />
-  <Skills />
   <Projects />
-  <Education />
+  <Skills />
+  <About />
 </BaseLayout>

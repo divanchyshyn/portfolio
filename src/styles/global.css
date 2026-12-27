@@ -1,53 +1,32 @@
-/* ---------------------------------------------------------------------------
-   Global styles: design tokens, reset and shared primitives.
-
-   Dark theme is the default; the light theme is an explicit override via
-   [data-theme='light']. Both palettes keep every text/background pair at
-   WCAG AA contrast (4.5:1) or better — check any new colour pair against
-   the theme it will render in before committing it.
---------------------------------------------------------------------------- */
+/* Tokens, reset and the few primitives that several components share.
+   Everything else is scoped to its component. */
 
 :root {
-  color-scheme: dark;
+  /* light-dark() follows the operating system on its own. The toggle narrows
+     color-scheme to one value, which switches every token below. */
+  color-scheme: light dark;
 
-  --bg: #0d1117;
-  --bg-subtle: #10161f;
-  --surface: #151d27;
-  --text: #e8eef5;
-  --text-muted: #a3b1c2;
-  --border: #2a3441;
-  --accent: #5eead4;
-  --accent-strong: #34d399;
-  --on-accent: #06251f;
-  --focus-ring: #5eead4;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --bg: light-dark(#ffffff, #15181b);
+  --text: light-dark(#1b2126, #e8ebed);
+  --text-muted: light-dark(#55616b, #a4aeb6);
+  --line: light-dark(#d8dde1, #333a40);
+  /* Falu red, the paint on Scandinavian wooden houses. */
+  --accent: light-dark(#8f2d20, #f2a596);
 
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
-
-  --radius: 14px;
-  --radius-small: 8px;
-  --content-width: 68rem;
-  --header-height: 4rem;
+  --measure: 42rem;
+  --aside: 11rem;
+  --gap: clamp(1.5rem, 4vw, 3.5rem);
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
-
-  --bg: #f7f9fb;
-  --bg-subtle: #eef2f6;
-  --surface: #ffffff;
-  --text: #17212e;
-  --text-muted: #4d5c6b;
-  --border: #d9e1e9;
-  --accent: #0f766e;
-  --accent-strong: #0d9488;
-  --on-accent: #ffffff;
-  --focus-ring: #0d9488;
-  --shadow: 0 10px 30px rgba(23, 33, 46, 0.08);
 }
 
-/* --------------------------------- Reset -------------------------------- */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* --------------------------------- Reset --------------------------------- */
 
 *,
 *::before,
@@ -60,173 +39,114 @@
 }
 
 html {
-  scroll-behavior: smooth;
-  /* Keep anchor targets clear of the sticky header. */
-  scroll-padding-top: calc(var(--header-height) + 1.5rem);
+  /* Grows slowly with the viewport, so the page also fits a 4K screen. */
+  font-size: clamp(1rem, 0.76rem + 0.27vw, 1.5rem);
+  scroll-padding-top: 5rem;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+  line-height: 1.6;
 }
 
-img,
-svg,
-video {
+img {
   display: block;
   max-width: 100%;
+  height: auto;
 }
 
 h1,
 h2,
-h3,
-h4 {
+h3 {
   line-height: 1.2;
   text-wrap: balance;
-  font-weight: 650;
-  letter-spacing: -0.01em;
 }
 
-p {
+p,
+li {
   text-wrap: pretty;
 }
 
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
 a {
-  color: var(--accent);
-  text-decoration: none;
+  color: inherit;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
 }
 
 a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  color: var(--accent);
+  text-decoration-thickness: 2px;
 }
 
 :focus-visible {
-  outline: 2px solid var(--focus-ring);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 2px;
 }
 
-::selection {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* ------------------------------- Primitives ----------------------------- */
+/* ------------------------------- Primitives ------------------------------- */
 
 .container {
-  width: min(100% - 2.5rem, var(--content-width));
+  width: min(100% - 2.5rem, var(--aside) + var(--gap) + var(--measure));
   margin-inline: auto;
 }
 
-.section {
-  padding-block: clamp(3.25rem, 7vw, 5.5rem);
+/* Aside on the left (a heading or dates), text on the right. One column on
+   narrow screens. */
+.row {
+  display: grid;
+  gap: 0.75rem var(--gap);
 }
 
-.section + .section {
-  border-top: 1px solid var(--border);
+@media (min-width: 48rem) {
+  .row {
+    grid-template-columns: var(--aside) minmax(0, var(--measure));
+  }
 }
 
-.section-title {
-  font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2rem);
-  margin-bottom: 0.5rem;
-}
-
-.section-intro {
+.muted {
   color: var(--text-muted);
-  max-width: 60ch;
-  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
 }
 
-.chip {
-  display: inline-block;
-  padding: 0.2rem 0.7rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--bg-subtle);
-  color: var(--text-muted);
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  white-space: nowrap;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.6rem 1.15rem;
-  border-radius: var(--radius-small);
-  border: 1px solid transparent;
+.small {
   font-size: 0.9375rem;
-  font-weight: 600;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
 
-.btn:hover {
-  text-decoration: none;
-}
-
-.btn-primary {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-.btn-primary:hover {
-  background: var(--accent-strong);
-}
-
-.btn-ghost {
-  border-color: var(--border);
-  color: var(--text);
-}
-
-.btn-ghost:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .skip-link {
   position: absolute;
   left: 1rem;
   top: -100%;
-  z-index: 100;
+  z-index: 2;
   padding: 0.5rem 1rem;
-  border-radius: var(--radius-small);
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 600;
+  background: var(--text);
+  color: var(--bg);
 }
 
 .skip-link:focus {
   top: 1rem;
-}
-
-/* Visually hidden but available to assistive technology. */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
 }

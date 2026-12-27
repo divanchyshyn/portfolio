@@ -1,153 +1,75 @@
 ---
-import { experience, formatPeriod } from '../data/cv';
+import { experience } from '../data/cv';
+import { formatPeriod } from '../lib/dates';
+import Section from './Section.astro';
 ---
 
-<section class="section" id="experience">
-  <div class="container">
-    <h2 class="section-title">Experience</h2>
-    <p class="section-intro">
-      Thirteen years of shipping backend platforms, with the recent years leading architecture, quality and people.
-    </p>
-    <ol class="timeline">
-      {experience.map((job) => (
-        <li class="entry">
-          <div class="entry-head">
-            <h3>
-              {job.companyUrl ? (
-                <a href={job.companyUrl}>{job.company}</a>
-              ) : (
-                job.company
-              )}
-            </h3>
-            <p class="entry-period">{formatPeriod(job.start, job.end)}</p>
-          </div>
-          <p class="entry-role">{job.role}</p>
-          <p class="entry-summary">{job.summary}</p>
-          <ul class="entry-highlights">
-            {job.highlights.map((highlight) => (
-              <li>{highlight}</li>
-            ))}
-          </ul>
-          <ul class="entry-tech" aria-label="Technologies used at this role">
-            {job.tech.map((item) => (
-              <li class="chip">{item}</li>
-            ))}
-          </ul>
-        </li>
-      ))}
-    </ol>
-  </div>
-</section>
+<Section id="experience" title="Experience">
+  <ol slot="below" class="container">
+    {experience.map((role) => (
+      <li class="row">
+        <p class="muted small period">{formatPeriod(role.start, role.end)}</p>
+        <div>
+          <h3>
+            {role.title},{' '}
+            {role.companyUrl ? <a href={role.companyUrl}>{role.company}</a> : role.company}
+          </h3>
+          <p class="summary">{role.summary}</p>
+          {role.highlights && (
+            <ul>
+              {role.highlights.map((highlight) => (
+                <li>{highlight}</li>
+              ))}
+            </ul>
+          )}
+          <p class="muted small tech">
+            <span class="visually-hidden">Technologies: </span>
+            {role.tech.join(', ')}
+          </p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</Section>
 
 <style>
-  .timeline {
-    position: relative;
+  ol {
     display: grid;
-    gap: 2.25rem;
-    margin: 0;
-    padding: 0 0 0 1.5rem;
-    list-style: none;
+    gap: 2.75rem;
+    margin-top: 2rem;
   }
 
-  /* The vertical line the entries hang from. */
-  .timeline::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.4rem;
-    bottom: 0.4rem;
-    width: 2px;
-    background: var(--border);
-    border-radius: 999px;
-  }
-
-  .entry {
-    position: relative;
-  }
-
-  /* Timeline dot for each entry. */
-  .entry::before {
-    content: '';
-    position: absolute;
-    left: -1.5rem;
-    top: 0.5rem;
-    width: 12px;
-    height: 12px;
-    margin-left: -5px;
-    border-radius: 999px;
-    background: var(--accent);
-    box-shadow: 0 0 0 4px var(--bg);
-  }
-
-  .entry-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.25rem 1rem;
+  .period {
+    padding-top: 0.15rem;
   }
 
   h3 {
     font-size: 1.125rem;
   }
 
-  h3 a {
-    color: var(--text);
+  .summary {
+    margin-top: 0.5rem;
   }
 
-  h3 a:hover {
-    color: var(--accent);
-  }
-
-  .entry-period {
-    color: var(--text-muted);
-    font-size: 0.875rem;
-    white-space: nowrap;
-  }
-
-  .entry-role {
-    color: var(--accent);
-    font-weight: 600;
-    font-size: 0.9375rem;
-    margin-top: 0.15rem;
-  }
-
-  .entry-summary {
-    color: var(--text-muted);
-    margin-top: 0.6rem;
-    max-width: 75ch;
-  }
-
-  .entry-highlights {
-    margin: 0.75rem 0 0;
-    padding: 0;
-    list-style: none;
+  ul {
     display: grid;
-    gap: 0.45rem;
-  }
-
-  .entry-highlights li {
-    position: relative;
-    padding-left: 1.1rem;
-    max-width: 78ch;
-  }
-
-  .entry-highlights li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.62em;
-    width: 6px;
-    height: 2px;
-    background: var(--accent);
-  }
-
-  .entry-tech {
-    display: flex;
-    flex-wrap: wrap;
     gap: 0.4rem;
-    margin: 1rem 0 0;
-    padding: 0;
-    list-style: none;
+    margin-top: 0.75rem;
+    padding-left: 1.1rem;
+    list-style: disc;
+  }
+
+  ul li::marker {
+    color: var(--accent);
+  }
+
+  .tech {
+    margin-top: 0.75rem;
+  }
+
+  @media (max-width: 47.99rem) {
+    .row {
+      gap: 0.25rem;
+    }
   }
 </style>

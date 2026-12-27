@@ -1,0 +1,91 @@
+---
+import { Picture } from 'astro:assets';
+import portrait from '../assets/profile.jpg';
+import { cvPdfPath, profile } from '../data/cv';
+---
+
+<div class="container intro">
+  <div class="text">
+    <h1>{profile.name}</h1>
+    <p class="headline">{profile.headline}</p>
+    <p class="muted">
+      {profile.city}, {profile.country}
+    </p>
+    <p class="lede">{profile.intro}</p>
+    <ul>
+      <li>
+        <a href={profile.linkedin}>LinkedIn</a>
+      </li>
+      <li>
+        <a href={profile.github}>GitHub</a>
+      </li>
+      <li>
+        <a href={cvPdfPath}>CV (PDF)</a>
+      </li>
+    </ul>
+  </div>
+  <Picture
+    src={portrait}
+    alt={`${profile.name} on a hike, with mountains behind`}
+    formats={['avif', 'webp']}
+    widths={[160, 320, 480, 640]}
+    sizes="(min-width: 48rem) 15rem, 8rem"
+    priority
+  />
+</div>
+
+<style>
+  .intro {
+    display: grid;
+    gap: 2rem var(--gap);
+    padding-block: clamp(2.5rem, 7vw, 6rem);
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+  }
+
+  .headline {
+    margin-top: 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .lede {
+    max-width: 36rem;
+    margin-top: 1.5rem;
+    font-size: 1.125rem;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-top: 1.25rem;
+    font-weight: 600;
+  }
+
+  li a {
+    display: inline-block;
+    padding-block: 0.4rem;
+  }
+
+  .intro :global(img) {
+    width: 8rem;
+    border-radius: 4px;
+  }
+
+  @media (min-width: 48rem) {
+    .intro {
+      grid-template-columns: minmax(0, 1fr) 15rem;
+      align-items: center;
+    }
+
+    .intro :global(img) {
+      width: 15rem;
+    }
+  }
+</style>
