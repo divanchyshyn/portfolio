@@ -135,6 +135,8 @@ test('the build contains the PDF and the share image', async ({ page, request })
   const href = await page.getByRole('link', { name: 'Download as PDF' }).getAttribute('href');
   const pdf = await (await request.get(href!)).body();
   expect(pdf.subarray(0, 5).toString()).toBe('%PDF-');
+  const pageCount = pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length;
+  expect(pageCount, 'the CV fits on two pages').toBe(2);
 
   const image = await page.locator('meta[property="og:image"]').getAttribute('content');
   expect((await request.get(new URL(image!).pathname)).headers()['content-type']).toBe('image/png');

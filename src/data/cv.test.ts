@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { experience, profile, projects, skills } from './cv';
+import { aiPractice, experience, profile, projects, skills } from './cv';
 
 // Only rules the type checker cannot see. Repeating the content here would make
 // every wording change a test change.
@@ -32,6 +32,7 @@ describe('links', () => {
     const urls = [
       profile.linkedin,
       profile.github,
+      aiPractice.link.url,
       ...experience.flatMap((role) => role.companyUrl ?? []),
       ...projects.flatMap((project) => [project.url, project.sourceUrl]),
     ];
