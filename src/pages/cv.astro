@@ -2,6 +2,7 @@
 // The CV as a document. scripts/render-documents.mjs prints this page to PDF,
 // so the print styles below are the layout of the file people download.
 import {
+  aiPractice,
   cvPdfPath,
   education,
   experience,
@@ -71,6 +72,17 @@ const site = Astro.site!.href;
           </div>
         ))}
       </dl>
+    </section>
+
+    <section>
+      <h2>Working with AI</h2>
+      <p>{aiPractice.intro}</p>
+      <ul>
+        {aiPractice.points.map((point) => (
+          <li>{point}</li>
+        ))}
+      </ul>
+      <p>{aiPractice.conclusion}</p>
     </section>
 
     <section>

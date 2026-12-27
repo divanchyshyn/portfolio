@@ -33,6 +33,13 @@ export interface Role {
   tech: string[];
 }
 
+export interface AiPractice {
+  intro: string;
+  points: string[];
+  conclusion: string;
+  link: { label: string; url: string };
+}
+
 export interface SkillGroup {
   title: string;
   items: string[];

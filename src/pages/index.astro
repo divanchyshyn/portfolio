@@ -4,6 +4,7 @@ import Experience from '../components/Experience.astro';
 import Intro from '../components/Intro.astro';
 import Projects from '../components/Projects.astro';
 import Skills from '../components/Skills.astro';
+import WorkingWithAi from '../components/WorkingWithAi.astro';
 import { profile, skills, spokenLanguages } from '../data/cv';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -31,6 +32,7 @@ const structuredData = {
 <BaseLayout title={`${profile.name}, ${profile.headline}`} structuredData={structuredData}>
   <Intro />
   <Experience />
+  <WorkingWithAi />
   <Projects />
   <Skills />
   <About />
