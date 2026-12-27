@@ -1,42 +1,15 @@
 import js from '@eslint/js';
 import astro from 'eslint-plugin-astro';
+import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
-import tsEslint from 'typescript-eslint';
+import ts from 'typescript-eslint';
 
-// Flat config for ESLint 9. Run with `npm.cmd run lint`.
-export default [
-  // Build output, dependencies and tooling scratch directories are never linted.
-  { ignores: ['dist/', 'node_modules/', '.astro/', '.wrangler/'] },
-
-  // Core recommended rules for every JS file, including the Node-side configs.
+// Formatting belongs to Prettier. Accessibility is tested on the rendered pages
+// with axe (e2e/), which sees more than a linter can.
+export default defineConfig(
+  globalIgnores(['dist/', '.astro/', '.wrangler/', 'playwright-report/', 'test-results/']),
   js.configs.recommended,
-
-  {
-    files: ['*.config.js', '*.config.mjs'],
-    languageOptions: { globals: { ...globals.node } },
-  },
-
-  // Astro components: parser, JSX/A11y and formatting rules from the plugin.
-  ...astro.configs['flat/base'],
-
-  // TypeScript rules for .ts files only: unrestricted, these configs would
-  // also claim **/*.astro and replace the Astro parser with the TS one.
-  ...tsEslint.configs.recommended.map((config) => ({ ...config, files: ['**/*.ts'] })),
-  {
-    files: ['**/*.astro'],
-    languageOptions: {
-      parserOptions: {
-        // Parse TS frontmatter and TS <script> blocks inside .astro files.
-        parser: tsEslint.parser,
-        extraFileExtensions: ['.astro'],
-      },
-      globals: { ...globals.browser },
-    },
-  },
-  {
-    files: ['src/**/*.{ts,astro}'],
-    languageOptions: {
-      globals: { ...globals.browser },
-    },
-  },
-];
+  ts.configs.recommended,
+  astro.configs['flat/recommended'],
+  { languageOptions: { globals: { ...globals.node, ...globals.browser } } },
+);

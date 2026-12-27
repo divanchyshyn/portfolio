@@ -1,11 +1,13 @@
-# Build output and caches
+# Build output, caches and test reports
 dist/
 .astro/
 .wrangler/
+.lighthouseci/
+playwright-report/
+test-results/
 
-# Dependencies
 node_modules/
 
-# Environment files — secrets never enter the repository
+# Secrets never enter the repository
 .env
 .env.*

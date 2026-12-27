@@ -1,0 +1,7 @@
+dist/
+.astro/
+.wrangler/
+playwright-report/
+test-results/
+package-lock.json
+ivanchyshyn_cv.md

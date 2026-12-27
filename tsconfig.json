@@ -1,8 +1,9 @@
 {
-  "extends": "astro/tsconfigs/strict",
-  "include": [".astro/types.d.ts", "src/**/*", "public/**/*"],
-  "exclude": ["dist/**", "node_modules/**"],
+  "extends": "astro/tsconfigs/strictest",
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist", "playwright-report", "test-results"],
   "compilerOptions": {
-    "verbatimModuleSyntax": true
+    // experience[0] and similar lookups are covered by the data tests.
+    "noUncheckedIndexedAccess": false
   }
 }
