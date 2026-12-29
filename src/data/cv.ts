@@ -148,13 +148,14 @@ export const aiPractice: AiPractice = {
     'AI agents write most of the code in my own projects. I decide what to build, agree the design and approve each release.',
   points: [
     'The rules live in the repository: conventions, limits and a definition of done that agents must follow.',
-    'In Learn and play, a labelled issue starts an agent that opens a pull request. A second, read-only agent reviews it. Neither can merge or deploy.',
+    'In Learn and play, the agent that writes a change opens a pull request and does not merge its own work. A coordinating agent checks and merges it. Agents never start a release.',
     'Tests and a security scan run on every pull request there, and a person approves production.',
+    'Earlier I built a pipeline there with OpenCode and GitHub Actions: a labelled issue started an agent that opened a pull request, and a second, read-only agent reviewed it.',
   ],
   conclusion: 'This is also how I work in languages I know less well, such as Rust.',
   link: {
-    label: 'How the agent pipeline works',
-    url: 'https://github.com/divanchyshyn/learn-and-play/blob/main/docs/agent-pipeline.md',
+    label: 'The rules agents follow in Learn and play',
+    url: 'https://github.com/divanchyshyn/learn-and-play/blob/main/AGENTS.md',
   },
 };
 
@@ -170,10 +171,10 @@ export const projects: Project[] = [
   {
     name: 'Learn and play',
     description:
-      'Reading, counting and maths games for children, in Norwegian. The games are static files and work without an account. An optional account keeps progress across devices.',
+      'Maths games for children, in Norwegian, set in a 3D harbour. Solved problems earn play money for building a tugboat and other vehicles. It is a static site with no accounts, and works offline after the first visit.',
     url: 'https://play2learn.divanchyshyn.com/',
     sourceUrl: 'https://github.com/divanchyshyn/learn-and-play',
-    tech: ['React', 'Rust', 'PostgreSQL', 'Cloudflare Workers', 'Google Cloud Run'],
+    tech: ['TypeScript', 'React', 'Three.js', 'Cloudflare Workers'],
   },
 ];
 
